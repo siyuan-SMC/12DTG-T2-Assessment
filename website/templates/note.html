@@ -1,0 +1,25 @@
+{% extends "template.html" %} 
+{% block title %} Note {% endblock %}
+{% block favicon  %} <link rel="icon" type="image/x-icon" href="../static/assets/note.ico" /> {% endblock %}
+{% block content %} 
+
+<h2> Your Notes </h2>
+
+<ul class="list-group list-group-flush" id="notes">
+    {% for note in user.notes %}
+        <li class="list-group-item">
+            {{ note.data }}
+            <button type="button" class="btn-close" onClick="deleteNote({{ note.id }})"/>
+        </li>
+    {% endfor %}
+</ul>
+
+<form method="POST">
+    <textarea name="note" id="note" class="form-control"></textarea>
+    <br/>
+    <div align="center">
+        <button types="submit" class="btn btn-primary">Add Note</button>
+    </div>
+</form>
+
+{% endblock %}
