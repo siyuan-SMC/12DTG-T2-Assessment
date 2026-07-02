@@ -27,9 +27,9 @@ def sets():
     return render_template("sets.html", user=current_user)
 
 # Keywords route
-@views.route("/Keywords")
+@views.route("/keywords")
 def Keywords():
-    return render_template("Keywords.html", user=current_user)
+    return render_template("keywords.html", user=current_user)
 
 # Contact route
 @views.route("/note", methods=['POST', 'GET'])
