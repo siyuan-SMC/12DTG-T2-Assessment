@@ -93,6 +93,7 @@
 
 body {
   margin: 0;
+  padding-top: 104px;
   font-family: var(--bs-body-font-family);
   font-size: var(--bs-body-font-size);
   font-weight: var(--bs-body-font-weight);
@@ -167,6 +168,7 @@ h6, .h6 {
 p {
   margin-top: 0;
   margin-bottom: 1rem;
+  font-family: 'Montserrat';
 }
 
 abbr[title] {
