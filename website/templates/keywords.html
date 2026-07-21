@@ -4,6 +4,14 @@
 
     <h1> Game Keywords </h1>
     <p>These keywords correlate to abilities that activate when conditions are met or special properties of a card</p>
+
+    <h1>General Keywords</h1>
+    <h2>Accelerate</h2>
+    <p>If you don't have enough play points to play a card, it can be played as a spell instead for its Accelerate cost. Only the Accelerate effects will activate when a card is played this way, meaning <b>fanfare</b> abilities do not activate.</p>
+
+    <h2>Ambush</h2>
+    <p>The follower can't be targeted by enemy followers, spells, or effects. Followers lose ambush if they deal damage, either by attacking or by an effect.</p>
+
     <h2>Aura</h2>
     <p>Can't be selected by enemy abilities.</p>
     
@@ -12,12 +20,15 @@
     
     <h2>Barrier</h2>
     <p>Reduces damage taken by the follower or leader to 0 once before being removed.</p>
-    
-    <h2>Combo</h2>
-    <p>The number of cards you've played this turn. Some abilities require your Combo to be at or above a certain number to activate. When playing a card with such an ability, that card counts toward your Combo.</p>
+
+    <h2>Clash</h2>
+    <p>Effects activate before damage is dealt, whenever attacking or defending against an enemy follower. It does not activate when attacking leaders.</p>
 
     <h2>Countdown</h2>
     <p>A counter that ticks down by 1 at the start of each of the controller's turns. The card is destroyed when its counter reaches 0.</p>
+
+    <h2>Drain</h2>
+    <p> Each point of damage the card deals restores your leader's defense by 1. Drain doesn't take effect when defending. </p>
 
     <h2>Engage</h2>
     <p>Can be activated once per turn by pressing the Engage button. Some Engage abilities cost play points to activate.</p>
@@ -31,32 +42,53 @@
     <h2>Fanfare</h2>
     <p>Activates when the card enters the field after being played from hand.</p>
 
+    <h2>Fusion</h2>
+    <p> Cards with Fusion let you fuse specific cards to it in order to gain new and powerful effects. Introduced in World Uprooted. </p>
+
     <h2>Intimidate</h2>
     <p>Can't be attacked by enemy followers.</p>
+
+    <h2>Invocation</h2>
+    <p>Allows you to play cards directly from your deck by satisfying certain requirements. Only 1 copy of an Invocation card will activate each turn even if you have multiple copies in your deck.</p>
 
     <h2>Last Words</h2>
     <p>Activates when the card is destroyed.</p>
 
-    <h2>Necromancy</h2>
-    <p>Activates if you have the required number of shadows in your cemetery by consuming them.</p>
-
-    <h2>Overflow</h2>
-    <p>The state of having at least 7 max play points.</p>
-
-    <h2>Reanimate</h2>
-    <p>Summons a copy of the allied follower with the highest base cost destroyed that match and gives it the Departed trait. The cost of the follower must be equal to or less than the specified number. If there are multiple eligible followers, one is chosen at random.</p>
-
     <h2>Rush</h2>
     <p>Allows the follower to attack followers on the same turn it enters the field.</p>
 
+    <h2> Skybound Art </h2>
+    <p>Skybound Art is a hand-tracking card mechanic that activates powerful effects based on a private gauge. Your gauge value equals the current turn number plus the total number of allied followers evolved while holding that card. Reaching a gauge of 10 triggers the base effect, while a gauge of 15 unlocks an upgraded Super Skybound Art ability.</p>
+
     <h2>Storm</h2>
     <p>Allows the follower to attack on the same turn it enters the field.</p>
+
+    <h2>Strike</h2>
+    <p> Effects activate when attacking an enemy. Does not activate when receiving attacks. Includes Follower Strike, in which effects will only activate when attacking enemy followers, not the leader. Introduced in Rebirth of Glory. </p>
 
     <h2>Super-Evolve</h2>
     <p>Activates when you super-evolve the follower using SEP.</p>
 
     <h2>Ward</h2>
     <p>Prevents enemy followers from attacking anything without Ward.</p>
+
+    <h1> Class Specific Keywords</h1>
+    <h2>Combo (forestcraft)</h2>
+    <p>The number of cards you've played this turn. Some abilities require your Combo to be at or above a certain number to activate. When playing a card with such an ability, that card counts toward your Combo.</p>
+
+    <h2>Necromancy (Abysscraft)</h2>
+    <p>Activates if you have the required number of shadows in your cemetery by consuming them.</p>
+
+    <h2>Overflow (Dragoncraft)</h2>
+    <p>The state of having at least 7 max play points.</p>
+
+    <h2>Rally (Swordcraft)</h2>
+    <p> Effects activate when the total number of followers played this match is equal or greater than the Rally value. Followers that have Rally as Fanfare effects do not count towards their own Rally count. Introduced in Fortune's Hand. </p>
+
+    <h2>Reanimate (Abysscraft)</h2>
+    <p>Summons a copy of the allied follower with the highest base cost destroyed that match and gives it the Departed trait. The cost of the follower must be equal to or less than the specified number. If there are multiple eligible followers, one is chosen at random.</p>
+
+    
     
 
 {% endblock %}
