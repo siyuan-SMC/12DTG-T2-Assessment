@@ -11077,3 +11077,90 @@ html {
 .copyright {
   background-color: #1a252f;
 }
+
+
+/*Added*/
+
+/* Keywords Page Style*/
+.general_keyword_section {
+    background-color: #e8f4f8;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.general_keyword_section h1 {
+    color: #2c3e50;
+}
+
+.class_keyword_section {
+    background-color: #f4ecf7;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.class_keyword_section h1 {
+    color: #512e5f;
+}
+
+.match_term_section {
+    background-color: #fef9e7;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.match_term_section h1 {
+    color: #7d6608;
+}
+
+.card_properties_section {
+    background-color: #eafaf1;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.card_properties_section h1 {
+    color: #145a32;
+}
+
+.player_term_section {
+    background-color: #fbeaec;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.player_term_section h1 {
+    color: #78281f;
+}
+
+.keyword_section_titles {
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  padding-left: 0.75em;
+}
+
+.game_keyword_section {
+    padding: 2rem 1rem;
+    background-color: #f8f9fa;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.game_keyword_section h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0.75rem;
+}
+
+.game_keyword_section p {
+    font-size: 1.1rem;
+    color: #6c757d;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.5;
+}

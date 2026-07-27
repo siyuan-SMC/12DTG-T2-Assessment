@@ -1,153 +1,385 @@
 {% extends "template.html" %} {% block title %} Game Keywords {% endblock %}
 {% block favicon  %} {% endblock %}
 {% block content %} 
-
-    <h1> Game Keywords </h1>
-    <p>These keywords correlate to abilities that activate when conditions are met or special properties of a card</p>
-
-    <h1>General Keywords</h1>
-    <h2>Accelerate</h2>
-    <p>If you don't have enough play points to play a card, it can be played as a spell instead for its Accelerate cost. Only the Accelerate effects will activate when a card is played this way, meaning <b>fanfare</b> abilities do not activate.</p>
-
-    <h2>Ambush</h2>
-    <p>The follower can't be targeted by enemy followers, spells, or effects. Followers lose ambush if they deal damage, either by attacking or by an effect.</p>
-
-    <h2>Aura</h2>
-    <p>Can't be selected by enemy abilities.</p>
     
-    <h2>Bane</h2>
-    <p>Destroys any follower that attacks or is attacked by the follower with Bane, after damage is exchanged.</p>
-    
-    <h2>Barrier</h2>
-    <p>Reduces damage taken by the follower or leader to 0 once before being removed.</p>
+    <div class="row justify-content-center mb-5">
+        <div class="game_keyword_section col-12 text-center">
+            <h1>Game Keywords</h1>
+            <p>These keywords correlate to abilities that activate when conditions are met or special properties of a card</p>
+        </div>
+    </div>
 
-    <h2>Clash</h2>
-    <p>Effects activate before damage is dealt, whenever attacking or defending against an enemy follower. It does not activate when attacking leaders.</p>
+    <div class="section_nav_section row justify-content-center text-center mb-5">
+    <div class="col-12">
+        <div class="btn-group flex-wrap gap-2" role="group" aria-label="Section Navigation">
+            <a href="#general-keywords" class="btn btn-outline-primary">General Keywords</a>
+            <a href="#class-keywords" class="btn btn-outline-primary">Class Specific Keywords</a>
+            <a href="#match-terminologies" class="btn btn-outline-primary">Match Terminologies</a>
+            <a href="#card-properties" class="btn btn-outline-primary">Card Properties</a>
+            <a href="#player-terminologies" class="btn btn-outline-primary">Player Terminologies</a>
+        </div>
+    </div>
+</div>
 
-    <h2>Countdown</h2>
-    <p>A counter that ticks down by 1 at the start of each of the controller's turns. The card is destroyed when its counter reaches 0.</p>
+    <div id="general-keywords" class="general_keyword_section row justify-content-center">
+        <h1 class="keyword_section_titles">General Keywords</h1>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Accelerate</h2>
+            <p>If you don't have enough play points to play a card, it can be played as a spell instead for its Accelerate cost. Only the Accelerate effects will activate when a card is played this way, meaning fanfare abilities do not activate.</p>
+        </div>
 
-    <h2>Drain</h2>
-    <p> Each point of damage the card deals restores your leader's defense by 1. Drain doesn't take effect when defending. </p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Ambush</h2>
+            <p>The follower can't be targeted by enemy followers, spells, or effects. Followers lose ambush if they deal damage, either by attacking or by an effect.</p>
+        </div>
 
-    <h2>Engage</h2>
-    <p>Can be activated once per turn by pressing the Engage button. Some Engage abilities cost play points to activate.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Aura</h2>
+            <p>Can't be selected by enemy abilities.</p>
+        </div>
 
-    <h2>Enhance</h2>
-    <p>Activates when the card is played from hand if the player has the required number of play points remaining. The Enhance cost replaces the card's normal cost.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Bane</h2>
+            <p>Destroys any follower that attacks or is attacked by the follower with Bane, after damage is exchanged.</p>
+        </div>
 
-    <h2>Evolve</h2>
-    <p>Activates when you evolve or super-evolve the follower using EP or SEP.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Barrier</h2>
+            <p>Reduces damage taken by the follower or leader to 0 once before being removed.</p>
+        </div>
 
-    <h2>Fanfare</h2>
-    <p>Activates when the card enters the field after being played from hand.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Clash</h2>
+            <p>Effects activate before damage is dealt, whenever attacking or defending against an enemy follower. It does not activate when attacking leaders.</p>
+        </div>
 
-    <h2>Fusion</h2>
-    <p> Cards with Fusion let you fuse specific cards to it in order to gain new and powerful effects. Introduced in World Uprooted. </p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Countdown</h2>
+            <p>A counter that ticks down by 1 at the start of each of the controller's turns. The card is destroyed when its counter reaches 0.</p>
+        </div>
 
-    <h2>Intimidate</h2>
-    <p>Can't be attacked by enemy followers.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Drain</h2>
+            <p>Each point of damage the card deals restores your leader's defense by 1. Drain doesn't take effect when defending.</p>
+        </div>
 
-    <h2>Invocation</h2>
-    <p>Allows you to play cards directly from your deck by satisfying certain requirements. Only 1 copy of an Invocation card will activate each turn even if you have multiple copies in your deck.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Engage</h2>
+            <p>Can be activated once per turn by pressing the Engage button. Some Engage abilities cost play points to activate.</p>
+        </div>
 
-    <h2>Last Words</h2>
-    <p>Activates when the card is destroyed.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Enhance</h2>
+            <p>Activates when the card is played from hand if the player has the required number of play points remaining. The Enhance cost replaces the card's normal cost.</p>
+        </div>
 
-    <h2>Rush</h2>
-    <p>Allows the follower to attack followers on the same turn it enters the field.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Evolve</h2>
+            <p>Activates when you evolve or super-evolve the follower using EP or SEP.</p>
+        </div>
 
-    <h2> Skybound Art </h2>
-    <p>Skybound Art is a hand-tracking card mechanic that activates powerful effects based on a private gauge. Your gauge value equals the current turn number plus the total number of allied followers evolved while holding that card. Reaching a gauge of 10 triggers the base effect, while a gauge of 15 unlocks an upgraded Super Skybound Art ability.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Fanfare</h2>
+            <p>Activates when the card enters the field after being played from hand.</p>
+        </div>
 
-    <h2>Strike</h2>
-    <p>Effects activate when attacking an enemy. Does not activate when receiving attacks. Includes Follower Strike, in which effects will only activate when attacking enemy followers, not the leader. Introduced in Rebirth of Glory. </p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Fusion</h2>
+            <p>Cards with Fusion let you fuse specific cards to it in order to gain new and powerful effects. Introduced in World Uprooted.</p>
+        </div>
 
-    <h2>Storm</h2>
-    <p>Allows the follower to attack on the same turn it enters the field.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Intimidate</h2>
+            <p>Can't be attacked by enemy followers.</p>
+        </div>
 
-    <h2>Super-Evolve</h2>
-    <p>Activates when you super-evolve the follower using SEP.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Invocation</h2>
+            <p>Allows you to play cards directly from your deck by satisfying certain requirements. Only 1 copy of an Invocation card will activate each turn even if you have multiple copies in your deck.</p>
+        </div>
 
-    <h2>Ward</h2>
-    <p>Prevents enemy followers from attacking anything without Ward.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Last Words</h2>
+            <p>Activates when the card is destroyed.</p>
+        </div>
 
-    <h1> Class Specific Keywords</h1>
-    <h2>Combo (forestcraft)</h2>
-    <p>The number of cards you've played this turn. Some abilities require your Combo to be at or above a certain number to activate. When playing a card with such an ability, that card counts toward your Combo.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Rush</h2>
+            <p>Allows the follower to attack followers on the same turn it enters the field.</p>
+        </div>
 
-    <h2>Necromancy (Abysscraft)</h2>
-    <p>Activates if you have the required number of shadows in your cemetery by consuming them.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Skybound Art</h2>
+            <p>Skybound Art is a hand-tracking card mechanic that activates powerful effects based on a private gauge. Your gauge value equals the current turn number plus the total number of allied followers evolved while holding that card. Reaching a gauge of 10 triggers the base effect, while a gauge of 15 unlocks an upgraded Super Skybound Art ability.</p>
+        </div>
 
-    <h2>Overflow (Dragoncraft)</h2>
-    <p>The state of having at least 7 max play points.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Strike</h2>
+            <p>Effects activate when attacking an enemy. Does not activate when receiving attacks. Includes Follower Strike, in which effects will only activate when attacking enemy followers, not the leader. Introduced in Rebirth of Glory.</p>
+        </div>
 
-    <h2>Rally (Swordcraft)</h2>
-    <p> Effects activate when the total number of followers played this match is equal or greater than the Rally value. Followers that have Rally as Fanfare effects do not count towards their own Rally count. Introduced in Fortune's Hand. </p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Storm</h2>
+            <p>Allows the follower to attack on the same turn it enters the field.</p>
+        </div>
 
-    <h2>Reanimate (Abysscraft)</h2>
-    <p>Summons a copy of the allied follower with the highest base cost destroyed that match and gives it the Departed trait. The cost of the follower must be equal to or less than the specified number. If there are multiple eligible followers, one is chosen at random.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Super-Evolve</h2>
+            <p>Activates when you super-evolve the follower using SEP.</p>
+        </div>
 
-    <h2>Spellboost (Runecraft)</h2>
-    <p>When you play a spell, the Spellboost effects of cards in your hand activate. Effects vary by card.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Ward</h2>
+            <p>Prevents enemy followers from attacking anything without Ward.</p>
+        </div>
+    </div>
 
-    <h1>Match Terminologies</h1>
-    <h2>+X / +Y</h2>
-    <p>Refers to the number of stats a follower will gain or lose. X and Y refer to Attack and Defense respectively.</p>
+    <div id="class-keywords" class="class_keyword_section row justify-content-center">
+        <h1 class="keyword_section_titles">Class Specific Keywords</h1>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Combo (Forestcraft)</h2>
+            <p>The number of cards you've played this turn. Some abilities require your Combo to be at or above a certain number to activate. When playing a card with such an ability, that card counts toward your Combo.</p>
+        </div>
 
-    <h2>Banish</h2>
-    <p>Removes followers or amulets from the field. Cards in the hand and deck can also be banished via card effect. Banished cards do not become a shadow and Last Words effects will not be activated. Banished followers are also not considered destroyed and can not be summoned through mechanics like Reanimate.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Necromancy (Abysscraft)</h2>
+            <p>Activates if you have the required number of shadows in your cemetery by consuming them.</p>
+        </div>
 
-    <h2>Evolve / Evolving</h2>
-    <p>Followers get stronger when you evolve them. Followers will gain +2/+2 on evolution and +3/+3 on super-evolution and can gain additional effects. The first player can start to evolve followers on the 5th turn. The second player can start to evolve followers on the 4th turn.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Overflow (Dragoncraft)</h2>
+            <p>The state of having at least 7 max play points.</p>
+        </div>
 
-    <h2>Evolution Point</h2>
-    <p>Points needed to evolve followers and are deducted when evolving followers. Both players receive 2 evolution points and 2 super-evolution points.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Rally (Swordcraft)</h2>
+            <p>Effects activate when the total number of followers played this match is equal or greater than the Rally value. Followers that have Rally as Fanfare effects do not count towards their own Rally count. Introduced in Fortune's Hand.</p>
+        </div>
 
-    <h2>Play Point (PP)</h2>
-    <p>Points needed to play cards. At the start of your turn, you gain an additional play point orb (aka +1 play point per round), and all empty orbs are refilled. You can have a maximum of 10 PP.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Reanimate (Abysscraft)</h2>
+            <p>Summons a copy of the allied follower with the highest base cost destroyed that match and gives it the Departed trait. The cost of the follower must be equal to or less than the specified number. If there are multiple eligible followers, one is chosen at random.</p>
+        </div>
 
-    <h2>Restore</h2>
-    <p>Means undoing the damage that other cards have dealt to a leader or follower. Defense can't be restored to a number higher than its maximum.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Spellboost (Runecraft)</h2>
+            <p>When you play a spell, the Spellboost effects of cards in your hand activate. Effects vary by card.</p>
+        </div>
+    </div>
 
-    <h2>Shadows</h2>
-    <p>Once a follower or amulet is destroyed, a spell is played or any card is discarded, it becomes a shadow. It's not possible to see what cards correspond to which shadows. While cards belonging to the Abysscraft class most frequently make use of shadows mechanism, all classes have a shadow count.</p>
+    <div id="match-terminologies" class="match_term_section row justify-content-center">
+        <h1 class="keyword_section_titles">Match Terminologies</h1>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>+X / +Y</h2>
+            <p>Refers to the number of stats a follower will gain or lose. X and Y refer to Attack and Defense respectively.</p>
+        </div>
 
-    <h2>Transform</h2>
-    <p>Changes a card on the field or hand into a different card. Transformed cards do not become a shadow and Last Words effects will not be activated.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Banish</h2>
+            <p>Removes followers or amulets from the field. Cards in the hand and deck can also be banished via card effect. Banished cards do not become a shadow and Last Words effects will not be activated. Banished followers are also not considered destroyed and can not be summoned through mechanics like Reanimate.</p>
+        </div>
 
-    <h1>Card Properties</h1>
-    <h2>Follower</h2>
-    <p>A type of card. Followers enter the field when played and can attack enemies the following turn.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Evolve / Evolving</h2>
+            <p>Followers get stronger when you evolve them. Followers will gain +2/+2 on evolution and +3/+3 on super-evolution and can gain additional effects. The first player can start to evolve followers on the 5th turn. The second player can start to evolve followers on the 4th turn.</p>
+        </div>
 
-    <h2>Spell</h2>
-    <p>A type of card. Spells activate their abilities when played, then immediately go to your cemetery.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Evolution Point</h2>
+            <p>Points needed to evolve followers and are deducted when evolving followers. Both players receive 2 evolution points and 2 super-evolution points.</p>
+        </div>
 
-    <h2>Amulet</h2>
-    <p>A type of card. Amulets enter the field when played, after which their abilities become active. They can't attack or be attacked.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Play Point (PP)</h2>
+            <p>Points needed to play cards. At the start of your turn, you gain an additional play point orb (aka +1 play point per round), and all empty orbs are refilled. You can have a maximum of 10 PP.</p>
+        </div>
 
-    <h2>Crest</h2>
-    <p>A type of card. When you gain a crest, it goes to your leader area, after which its abilities become active. You can only have one of each crest in your leader area.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Restore</h2>
+            <p>Means undoing the damage that other cards have dealt to a leader or follower. Defense can't be restored to a number higher than its maximum.</p>
+        </div>
 
-    <h2>Token</h2>
-    <p>Tokens are cards like Puppet that are created during a match by the abilities of other cards. They are removed at the end of the match and can't be used in deck construction.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Shadows</h2>
+            <p>Once a follower or amulet is destroyed, a spell is played or any card is discarded, it becomes a shadow. It's not possible to see what cards correspond to which shadows. While cards belonging to the Abysscraft class most frequently make use of shadows mechanism, all classes have a shadow count.</p>
+        </div>
 
-    <h2>Class</h2>
-    <p>Cards belong to one of eight classes: Forestcraft, Swordcraft, Runecraft, Dragoncraft, Abysscraft, Havencraft, Portalcraft, or Neutral. Leaders also belong to a class. For example, Dreizehn is a Portalcraft leader and can therefore use Portalcraft cards. Neutral cards can be used by leaders of any class.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Transform</h2>
+            <p>Changes a card on the field or hand into a different card. Transformed cards do not become a shadow and Last Words effects will not be activated.</p>
+        </div>
+    </div>
 
-    <h2>Trait</h2>
-    <p>Some cards have one or more traits, such as Puppetry. Traits don't have any effects on their own, but some abilities only affect cards with certain traits.</p>
+    <div id="card-properties" class="card_properties_section row justify-content-center">
+        <h1 class="keyword_section_titles">Card Properties</h1>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Follower</h2>
+            <p>A type of card. Followers enter the field when played and can attack enemies the following turn.</p>
+        </div>
 
-    <h2>Cost</h2>
-    <p>The number of play points needed to play a card, indicated at the top left of the card.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Spell</h2>
+            <p>A type of card. Spells activate their abilities when played, then immediately go to your cemetery.</p>
+        </div>
 
-    <h2>Attack (Stat)</h2>
-    <p>The amount of damage a follower deals to enemies when attacking or being attacked, indicated at the bottom left of the card.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Amulet</h2>
+            <p>A type of card. Amulets enter the field when played, after which their abilities become active. They can't attack or be attacked.</p>
+        </div>
 
-    <h2>Defense</h2>
-    <p>The amount of damage a follower or leader can take, indicated at the bottom right of cards. When a follower's defense falls to 0, it is destroyed. When your leader's defense falls to 0, you lose the match.</p>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Crest</h2>
+            <p>A type of card. When you gain a crest, it goes to your leader area, after which its abilities become active. You can only have one of each crest in your leader area.</p>
+        </div>
 
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Token</h2>
+            <p>Tokens are cards like Puppet that are created during a match by the abilities of other cards. They are removed at the end of the match and can't be used in deck construction.</p>
+        </div>
 
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Class</h2>
+            <p>Cards belong to one of eight classes: Forestcraft, Swordcraft, Runecraft, Dragoncraft, Abysscraft, Havencraft, Portalcraft, or Neutral. Leaders also belong to a class. For example, Dreizehn is a Portalcraft leader and can therefore use Portalcraft cards. Neutral cards can be used by leaders of any class.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Trait</h2>
+            <p>Some cards have one or more traits, such as Puppetry. Traits don't have any effects on their own, but some abilities only affect cards with certain traits.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Cost</h2>
+            <p>The number of play points needed to play a card, indicated at the top left of the card.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Attack (Stat)</h2>
+            <p>The amount of damage a follower deals to enemies when attacking or being attacked, indicated at the bottom left of the card.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Defense</h2>
+            <p>The amount of damage a follower or leader can take, indicated at the bottom right of cards. When a follower's defense falls to 0, it is destroyed. When your leader's defense falls to 0, you lose the match.</p>
+        </div>
+    </div>
+
+    <div id="player-terminologies" class="player_term_section row justify-content-center">
+        <h1 class="keyword_section_titles">Player Terminologies</h1>
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Aggro</h2>
+            <p>Deck type focused on aggression and taking out the opponent's defense quickly to win.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>BM</h2>
+            <p>"Bad Manners." Often refers to players taunting their opponent or prolonging the game when they have essentially already won.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Board Wipe / Clear</h2>
+            <p>To destroy or remove all (enemy) followers on the board.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Bounce / Juggle</h2>
+            <p>Playing the card by summoning then returning it back to your own hand, usually to reuse the Fanfare effect.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Burn</h2>
+            <p>Any damage you hold that can be dealt instantly to opponents. Also refers to losing cards via card effects or drawing from your deck when you already have 9 cards in your hand.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Burst</h2>
+            <p>Damage that is typically short-lived but very high.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Buff</h2>
+            <p>Refers to when a card(s) is changed to make it stronger.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Combo</h2>
+            <p>Cards played either on the same turn or successive turns that together achieve a greater effect. Also, decks that focus on this theme.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Control</h2>
+            <p>A deck that tries to shut down your opponent's plays by destroying their cards on the board, and/or prolong the game into a win condition.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Face</h2>
+            <p>Attacking the leader directly, sometimes by ignoring enemy followers on the board.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Highlander</h2>
+            <p>Decks or deck archetypes where the vast majority of cards or all cards are included at only a single copy. Decks built around the cards Mjerrabaine, Omen of One, Volteo, Hedonistic Dealer and Cutthroat, Discord Convict are examples of Highlander decks.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Lethal / Pushing Lethal</h2>
+            <p>Having enough damage on the board + damage in hand to finish off the opponent.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Meta</h2>
+            <p>Refers to the strongest decks at a specific time in a specific environment.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Midrange</h2>
+            <p>Deck type focused on making good trades to win from out-valuing the opponent. Often, cards in these decks are individually powerful and less combo-reliant.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Mulligan</h2>
+            <p>Card selection stage occurring at the very start of each match.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>OTK</h2>
+            <p>One Turn Kill, usually referring to dealing a lot of damage in one turn, either with Combo or Burst attack.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Nerf</h2>
+            <p>Refers to when a card(s) is changed to make it weaker.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Ramp</h2>
+            <p>Most particular to Dragoncraft decks, where the strategy is to forfeit advantage in the early turns to gain more points to spend at a later time during the game for higher-than-normal followers.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Reroll</h2>
+            <p>Creating a brand new in-game in order to try and obtain better results from pulling card packs when first starting the game.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Tech</h2>
+            <p>Adding specific cards to a deck to gain a better winrate in a certain matchup.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Tempo</h2>
+            <p>The 'initiative' in the game. The player with Tempo is the one with control of the board, forcing opponents into a defensive/reacting stance.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Top Deck / Topdecking</h2>
+            <p>When a player's next draw can change the game in their favor.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-5 mb-5">
+            <h2>Value Trade</h2>
+            <p>Using a follower to attack an opponent, such that both cards are destroyed; the value is dependent upon the attack power of the cards involved, i.e. damaged high attack follower taking out a low attack follower (low value); a low-attack follower taking out a damaged high-attack follower (high value); a follower taking out another follower of the same attack (even).</p>
+        </div>
+    </div>
 
 
 {% endblock %}

@@ -31,6 +31,25 @@
                         <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="classes">Classes</a></li>
                         <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="keywords">Keywords</a></li>
                         <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="sets">Sets</a></li>
+                        {% if user.is_authenticated %}
+                        
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="sets">Sets</a></li>
+                        <li class="nav-item">
+                        <a class="nav-link" href="/note">Notes</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link" href="/create-post">Post</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link" href="/blog">Blog </a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link" href="/logout">Logout</a>
+                        </li>
+                        {% else %}
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="login">Login</a></li>
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="signup">Signup</a></li>
+                        {% endif %}
                     </ul>
                 </div>
             </div>
