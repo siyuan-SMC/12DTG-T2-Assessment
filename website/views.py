@@ -15,12 +15,7 @@ views = Blueprint("views", __name__)
 # returns home.html
 def home():
     return render_template("home.html", user=current_user)
-
-# Class route
-@views.route("/classes")
-def classes():
-    return render_template("classes.html", user=current_user)
-
+                                                                                                                                                                                                                                                               
 # Card Set route
 @views.route("/sets")
 def sets():

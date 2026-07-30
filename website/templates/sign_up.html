@@ -1,39 +1,201 @@
-{% extends "template.html" %} {% block title %} Signup {% endblock %}
-{% block favicon  %} <link rel="icon" type="image/x-icon" href="../static/assets/signup.ico" /> {% endblock %}
-{% block content %} 
+{% extends "template.html" %}
+{% block title %} Sign Up {% endblock %}
+{% block favicon %} {% endblock %}
+{% set no_footer = True %}
+{% block content %}
 
-<h2>Sign Up</h2>
+<div class="signup-wrapper d-flex align-items-center justify-content-center position-relative min-vh-100 overflow-hidden bg-black">
 
+    <!-- Background atmospheric card art layer -->
+    <div id="signupBackgroundCarousel"
+         class="carousel slide carousel-fade position-absolute top-0 start-0 w-100 h-100 z-n1"
+         data-bs-ride="carousel"
+         data-bs-interval="5000">
 
+        <div class="carousel-inner w-100 h-100">
+            <div class="carousel-item active w-100 h-100">
+                <img src="../static/assets/img/sets/Chronicles_Destiny.webp"
+                     alt="Background 1"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
 
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Set_2_Name.webp"
+                     alt="Background 2"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
 
-<form method="POST">
-    <div class="form-group">
-        <!-- email form -->
-        <label for="email">Email Address</label>
-        <input type="text" id="email" name="email" class="form-control" placeholder="Enter Email Address"/>
-        <br/>
-
-        <!-- username form -->
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" class="form-control" placeholder="Enter Your Username"/>
-        <br/>
-
-        <!-- password1 form -->
-        <label for="password1">Password</label>
-        <input type="password" id="password1" name="password1" class="form-control" placeholder="Enter Your Password"/>
-        <br/>
-
-        <!-- password2 form -->
-        <label for="password2">Password</label>
-        <input type="password" id="password2" name="password2" class="form-control" placeholder="Enter Your Password Again"/>
-        <br/>
-
-        <!-- submit button -->
-        <div align="center">
-            <button class="btn btn-primary" type="submit">Sign Up</button>
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Set_3_Name.webp"
+                     alt="Background 3"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
         </div>
     </div>
-</form>
+
+    <!-- Form -->
+    <div class="container position-relative z-1">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+
+                <div class="signup-card-container text-white">
+
+                    <div class="text-center mb-4">
+                        <h2 class="text-uppercase fw-bold tracking-wide">
+                            Join The Beyond
+                        </h2>
+
+                        <p class="text-white-55 small">
+                            Create your account to track your card sets and decks.
+                        </p>
+
+                        <hr class="border-secondary opacity-50">
+                    </div>
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+                            <label for="username"
+                                   class="form-label small text-uppercase tracking-wider">
+                                Username
+                            </label>
+
+                            <input type="text"
+                                   class="form-control bg-dark text-white border-secondary"
+                                   id="username"
+                                   name="username"
+                                   placeholder="Enter username"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email"
+                                   class="form-label small text-uppercase tracking-wider">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   class="form-control bg-dark text-white border-secondary"
+                                   id="email"
+                                   name="email"
+                                   placeholder="name@example.com"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password"
+                                   class="form-label small text-uppercase tracking-wider">
+                                Password
+                            </label>
+
+                            <input type="password"
+                                   class="form-control bg-dark text-white border-secondary"
+                                   id="password"
+                                   name="password"
+                                   placeholder="••••••••"
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="confirm_password"
+                                   class="form-label small text-uppercase tracking-wider">
+                                Confirm Password
+                            </label>
+
+                            <input type="password"
+                                   class="form-control bg-dark text-white border-secondary"
+                                   id="confirm_password"
+                                   name="confirm_password"
+                                   placeholder="••••••••"
+                                   required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-outline-light text-uppercase fw-bold py-2 shadow-sm signup-btn">
+                                Resonate / Sign Up
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="small text-white-50 mb-0">
+                            Already have an account?
+                            <a href="/login"
+                               class="text-white text-decoration-underline">
+                                Log In
+                            </a>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+
+    /* ============================
+       SIGNUP TERMINAL (GENERIC CARD)
+    ============================ */
+
+    .signup-card-container {
+        position: relative;
+        padding: 3.5rem 3rem;
+        background: rgba(15, 15, 20, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 0.5rem;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+    }
+
+    /* ============================
+       INPUTS
+    ============================ */
+
+    .signup-card-container .form-control{
+        background: rgba(20, 20, 25, 0.95);
+        color: #fff;
+        border: 1px solid #444;
+    }
+
+    .signup-card-container .form-control:focus{
+        background: #1a1a24 !important;
+        border-color: #fff !important;
+        color: #fff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    /* ============================
+       BUTTON
+    ============================ */
+
+    .signup-btn{
+        transition: .3s;
+    }
+
+    .signup-btn:hover{
+        background: #fff;
+        color: #000;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    /* ============================
+       BACKGROUND CAROUSEL
+    ============================ */
+
+    #signupBackgroundCarousel .carousel-inner,
+    #signupBackgroundCarousel .carousel-item{
+        height: 100%;
+    }
+
+    #signupBackgroundCarousel img{
+        object-fit: cover;
+    }
+
+</style>
 
 {% endblock %}

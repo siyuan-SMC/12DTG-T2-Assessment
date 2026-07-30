@@ -11187,3 +11187,30 @@ html {
   min-height: 100vh;
   width: 100%;
 }
+
+.sets-section {
+  margin-top: -2.5em;
+}
+
+
+/* Restrict the spacing changes strictly to the Card Sets page */
+@media (min-width: 768px) {
+    .sets-section .row > .col-md-6:nth-child(odd) {
+        padding-right: 3rem !important;
+    }
+    
+    .sets-section .row > .col-md-6:nth-child(even) {
+        padding-left: 3rem !important;
+    }
+}
+
+/* Keep typography adjustments scoped specifically to the card set sections */
+.sets-section h2 {
+    margin-bottom: 1rem;
+}
+
+.sets-section p {
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
