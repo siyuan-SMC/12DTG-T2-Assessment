@@ -1,25 +1,63 @@
 {% extends "template.html" %} 
-{% block title %} Note {% endblock %}
-{% block favicon  %} <link rel="icon" type="image/x-icon" href="../static/assets/note.ico" /> {% endblock %}
+{% block title %} Notes {% endblock %}
+{% block favicon %} <link rel="icon" type="image/x-icon" href="../static/assets/note.ico" /> {% endblock %}
+
 {% block content %} 
+<div class="container notes-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card notes-card">
+                <div class="card-body p-4 p-md-5">
+                    
+                    <h2 class="text-center text-uppercase fw-bold mb-4 notes-header">Your Notes</h2>
 
-<h2> Your Notes </h2>
+                    <!-- Notes List -->
+                    <ul class="list-group list-group-flush mb-4" id="notes">
+                        {% for note in user.notes %}
+                            <li class="list-group-item note-item d-flex justify-content-between align-items-center">
+                                <span class="note-text">{{ note.data }}</span>
+                                <button type="button" class="btn-close note-delete-btn" aria-label="Delete" onClick="deleteNote({{ note.id }})"></button>
+                            </li>
+                        {% else %}
+                            <li class="list-group-item text-center text-muted py-4 border-0">
+                                <i class="fas fa-sticky-note fa-2x mb-2 d-block opacity-50"></i>
+                                No notes yet. Add your first note below!
+                            </li>
+                        {% endfor %}
+                    </ul>
 
-<ul class="list-group list-group-flush" id="notes">
-    {% for note in user.notes %}
-        <li class="list-group-item">
-            {{ note.data }}
-            <button type="button" class="btn-close" onClick="deleteNote({{ note.id }})"/>
-        </li>
-    {% endfor %}
-</ul>
+                    <!-- Add Note Form -->
+                    <form method="POST" class="mt-4">
+                        <div class="mb-3">
+                            <label for="note" class="form-label fw-bold text-uppercase small text-muted">New Note</label>
+                            <textarea name="note" id="note" class="form-control note-textarea" rows="3" placeholder="Write something down..." required></textarea>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-primary btn-add-note px-4 fw-bold text-uppercase">
+                                <i class="fas fa-plus me-1"></i> Add Note
+                            </button>
+                        </div>
+                    </form>
 
-<form method="POST">
-    <textarea name="note" id="note" class="form-control"></textarea>
-    <br/>
-    <div align="center">
-        <button types="submit" class="btn btn-primary">Add Note</button>
+                </div>
+            </div>
+        </div>
     </div>
-</form>
+</div>
+
+
+<script type="text/javascript">
+function deleteNote(noteId) {
+    fetch("/delete-note", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ noteId: noteId }),
+    }).then((_res) => {
+    window.location.href = "/note"; // Changed /contact -> /note
+    });
+}
+</script>
 
 {% endblock %}

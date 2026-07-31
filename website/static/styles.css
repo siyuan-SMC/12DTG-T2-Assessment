@@ -54,7 +54,7 @@
   --bs-black-rgb: 0, 0, 0;
   --bs-body-color-rgb: 33, 37, 41;
   --bs-body-bg-rgb: 255, 255, 255;
-  --bs-font-sans-serif: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --bs-font-sans-serif: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --bs-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --bs-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
   --bs-body-font-family: var(--bs-font-sans-serif);
@@ -93,7 +93,7 @@
 
 body {
   margin: 0;
-  padding-top: 104px;
+  padding-top: 0;
   font-family: var(--bs-body-font-family);
   font-size: var(--bs-body-font-size);
   font-weight: var(--bs-body-font-weight);
@@ -11059,66 +11059,44 @@ html {
 
 /*Added*/
 
-/* Keywords Page Style*/
-.general_keyword_section {
-    background-color: #e8f4f8;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
+/* ============================
+   Keyword Page
+============================ */
 
-.general_keyword_section h1 {
-    color: #2c3e50;
-}
-
-.class_keyword_section {
-    background-color: #f4ecf7;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-.class_keyword_section h1 {
-    color: #512e5f;
-}
-
-.match_term_section {
-    background-color: #fef9e7;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-.match_term_section h1 {
-    color: #7d6608;
-}
-
-.card_properties_section {
-    background-color: #eafaf1;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-.card_properties_section h1 {
-    color: #145a32;
-}
-
+/* 2. Fix Section Rows */
+.general_keyword_section,
+.class_keyword_section,
+.match_term_section,
+.card_properties_section,
 .player_term_section {
-    background-color: #fbeaec;
     padding: 20px;
     border-radius: 8px;
     margin-bottom: 20px;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100%;
 }
 
-.player_term_section h1 {
-    color: #78281f;
-}
+.general_keyword_section { background-color: #e8f4f8; }
+.general_keyword_section h1 { color: #2c3e50; }
+
+.class_keyword_section { background-color: #f4ecf7; }
+.class_keyword_section h1 { color: #512e5f; }
+
+.match_term_section { background-color: #fef9e7; }
+.match_term_section h1 { color: #7d6608; }
+
+.card_properties_section { background-color: #eafaf1; }
+.card_properties_section h1 { color: #145a32; }
+
+.player_term_section { background-color: #fbeaec; }
+.player_term_section h1 { color: #78281f; }
 
 .keyword_section_titles {
-  padding-top: 0.5em;
-  padding-bottom: 0.5em;
-  padding-left: 0.75em;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+    padding-left: 0.75em;
+    width: 100%; 
 }
 
 .top_section_banner {
@@ -11126,6 +11104,7 @@ html {
     background-color: #f8f9fa;
     border-radius: 0.5rem;
     margin-bottom: 2.5rem;
+    max-width: 100%;
 }
 
 .top_section_banner h1 {
@@ -11143,7 +11122,14 @@ html {
     line-height: 1.5;
 }
 
-/* Background */
+.section_nav_section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* ============================
+    Background
+============================ */
 .bg-img {
   background:
     linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
@@ -11192,8 +11178,9 @@ html {
   margin-top: -2.5em;
 }
 
-
-/* Restrict the spacing changes strictly to the Card Sets page */
+/* ============================
+   Card Set Page
+============================ */
 @media (min-width: 768px) {
     .sets-section .row > .col-md-6:nth-child(odd) {
         padding-right: 3rem !important;
@@ -11204,7 +11191,6 @@ html {
     }
 }
 
-/* Keep typography adjustments scoped specifically to the card set sections */
 .sets-section h2 {
     margin-bottom: 1rem;
 }
@@ -11214,3 +11200,287 @@ html {
     font-size: 1.05rem;
 }
 
+
+/* ============================
+   SIGNUP TERMINAL
+============================ */
+
+.signup-card-container {
+    position: relative;
+    padding: 3.5rem 3rem;
+    background: rgba(15, 15, 20, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+    width: 100%;
+    max-width: 520px; 
+}
+
+/* ============================
+    INPUTS
+============================ */
+
+.signup-card-container .form-control{
+    background: rgba(20, 20, 25, 0.95);
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.signup-card-container .form-control:focus{
+    background: #1a1a24 !important;
+    border-color: #fff !important;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* ============================
+    BUTTON
+============================ */
+
+.signup-btn{
+    transition: .3s;
+}
+
+.signup-btn:hover{
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* ============================
+    BACKGROUND CAROUSEL
+============================ */
+
+#signupBackgroundCarousel .carousel-inner,
+#signupBackgroundCarousel .carousel-item{
+    height: 100%;
+}
+
+#signupBackgroundCarousel img{
+    object-fit: cover;
+}
+
+/* ============================
+    LOGIN TERMINAL
+============================ */
+
+.login-card-container {
+    position: relative;
+    padding: 3.5rem 3rem;
+    background: rgba(15, 15, 20, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+    width: 100%;
+    max-width: 520px;
+}
+
+/* ============================
+    INPUTS
+============================ */
+
+.login-card-container .form-control {
+    background: rgba(20, 20, 25, 0.95);
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.login-card-container .form-control:focus {
+    background: #1a1a24 !important;
+    border-color: #fff !important;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* ============================
+    BUTTON
+============================ */
+
+.login-btn {
+    transition: .3s;
+}
+
+.login-btn:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* ============================
+    BACKGROUND CAROUSEL
+============================ */
+
+#loginBackgroundCarousel .carousel-inner,
+#loginBackgroundCarousel .carousel-item {
+    height: 100%;
+}
+
+#loginBackgroundCarousel img {
+    object-fit: cover;
+}
+
+.navbar-logo {
+    height: 100px;          
+    width: auto;           
+    min-width: 250px;      
+    max-width: 100%;       
+    object-fit: contain;
+}
+
+
+#mainNav {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    
+    background-color: rgba(33, 37, 41, 0.75) !important; 
+    
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); 
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+html, body {
+  overscroll-behavior-y: none;
+}
+
+/* ============================
+    Flash Message Styling
+============================ */
+.flash-messages-container {
+    position: fixed;
+    top: 90px; 
+    right: 20px;
+    z-index: 1050; 
+    max-width: 400px;
+    width: 100%;
+}
+
+
+/* ============================
+    Notes
+============================ */
+/* Appear below fixed navbar */
+.notes-wrapper {
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+}
+
+/* Card container styling */
+.notes-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+}
+
+.notes-header {
+    letter-spacing: 1px;
+    color: #2c3e50;
+}
+
+/* Individual Note Items Styling */
+.note-item {
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    border-radius: 0.5rem;
+}
+
+.note-item:hover {
+    background-color: #f8f9fa;
+}
+
+.note-text {
+    word-break: break-word;
+    font-size: 1.05rem;
+    color: #333333;
+}
+
+.note-delete-btn {
+    opacity: 0.5;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.note-delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* Form Controls */
+.note-textarea {
+    border: 2px solid #e9ecef;
+    border-radius: 0.75rem;
+    padding: 0.8rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    resize: vertical;
+}
+
+.note-textarea:focus {
+    border-color: #1abc9c; /* Adjust color to match your theme */
+    box-shadow: 0 0 0 0.25rem rgba(26, 188, 156, 0.15);
+}
+
+.btn-add-note {
+    border-radius: 0.5rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-add-note:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* ==========================================
+   CONTACT PAGE STYLES
+   ========================================== */
+
+#contact-page .contact-wrapper {
+    padding-top: 8rem; 
+    padding-bottom: 4rem;
+}
+
+#contact-page .contact-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+}
+
+#contact-page .contact-header {
+    letter-spacing: 1px;
+    color: #2c3e50;
+}
+
+#contact-page .contact-input,
+#contact-page .contact-textarea {
+    border: 2px solid #e9ecef;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#contact-page .contact-input:focus,
+#contact-page .contact-textarea:focus {
+    border-color: #1abc9c;
+    box-shadow: 0 0 0 0.25rem rgba(26, 188, 156, 0.15);
+}
+
+#contact-page .btn-contact-submit {
+    border-radius: 0.5rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#contact-page .btn-contact-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

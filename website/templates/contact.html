@@ -1,0 +1,53 @@
+{% extends "template.html" %} 
+{% block title %} Contact Us {% endblock %}
+
+{% block content %} 
+<!-- Page ID wrapper -->
+<div id="contact-page">
+    <div class="container contact-wrapper">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card contact-card">
+                    <div class="card-body p-4 p-md-5">
+                        
+                        <h2 class="text-center text-uppercase fw-bold mb-2 contact-header">Contact Us</h2>
+                        <p class="text-center text-muted mb-4">Have questions or feedback? Send us a message below.</p>
+
+                        <!-- Contact Form -->
+                        <form method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label fw-bold text-uppercase small text-muted">Your Name</label>
+                                    <input type="text" name="name" id="name" class="form-control contact-input" placeholder="John Pork" required />
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label fw-bold text-uppercase small text-muted">Email Address</label>
+                                    <input type="email" name="email" id="email" class="form-control contact-input" placeholder="name@example.com" required />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="subject" class="form-label fw-bold text-uppercase small text-muted">Subject</label>
+                                <input type="text" name="subject" id="subject" class="form-control contact-input" placeholder="What is this regarding?" required />
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="message" class="form-label fw-bold text-uppercase small text-muted">Message</label>
+                                <textarea name="message" id="message" class="form-control contact-textarea" rows="5" placeholder="Write your message here..." required></textarea>
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary btn-contact-submit px-4 fw-bold text-uppercase">
+                                    <i class="fas fa-paper-plane me-2"></i> Send Message
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

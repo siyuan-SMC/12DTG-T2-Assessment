@@ -1,6 +1,6 @@
-from flask import Blueprint, render_template, url_for, request, flash, redirect, get_flashed_messages, jsonify
-from .models import User, Note, Post, Comment
-from flask_login import login_user, login_required, logout_user, current_user
+from flask import Blueprint, render_template, url_for, request, flash, redirect, jsonify
+from flask_login import login_required, current_user
+from .models import User, Note, ContactMessage
 from . import db
 import json
 
@@ -11,124 +11,80 @@ views = Blueprint("views", __name__)
 # default/home route
 @views.route("/")
 @views.route("/home")
-# home route function
-# returns home.html
 def home():
     return render_template("home.html", user=current_user)
-                                                                                                                                                                                                                                                               
+
+
 # Card Set route
 @views.route("/sets")
 def sets():
     return render_template("sets.html", user=current_user)
+
 
 # Keywords route
 @views.route("/keywords")
 def Keywords():
     return render_template("keywords.html", user=current_user)
 
-# Contact route
+
+# Note route
 @views.route("/note", methods=['POST', 'GET'])
 @login_required
-def contact():
+def note():
     if request.method == 'POST':
         note = request.form.get('note')
         if len(note) < 1:
-            flash("Comment field cannot be empty!")
+            flash("Note cannot be empty!", category='error')
         else:
             new_note = Note(data=note, user_id=current_user.id)
             db.session.add(new_note)
             db.session.commit()
             flash('Note added!', category='success')
+
     return render_template("note.html", user=current_user)
 
-
-# delete note route
 @views.route("/delete-note", methods=['POST'])
-def detele_note():
-    note = json.loads(request.data)
-    noteId = note['noteId']
-    note = Note.query.get(noteId)
+@login_required 
+def delete_note(): 
+    note_data = json.loads(request.data)
+    note_id = note_data.get('noteId')
+
+    note = db.session.get(Note, note_id)
     if note:
         if note.user_id == current_user.id:
             db.session.delete(note)
             db.session.commit()
+            flash('Note deleted!', category='success')
 
     return jsonify({})
 
-# create blog post route
-@views.route("/create-post", methods=['GET', 'POST'])
-@login_required
-# create blog post route function
-# returns create_post.html
-def create_post():
-    if request.method == "POST":
-        title = request.form.get('title')
-        content = request.form.get('content')
+# Contact route
+@views.route("/contact", methods=['GET', 'POST'])
+def contact():
+    if request.method == 'POST':
+        name = request.form.get('name')
+        email = request.form.get('email')
+        subject = request.form.get('subject')
+        message = request.form.get('message')
 
-        if not title:
-            flash('Title cannot be empty', category='error')
-        elif not content:
-            flash('Blog cannot be empty', category='error')
+        if len(message) < 5:
+            flash('Message is too short!', category='error')
         else:
-            post = Post(title=title, content=content, author=current_user.id)
-            db.session.add(post)
+            # Associate user_id if user is logged in, otherwise None
+            user_id = current_user.id if current_user.is_authenticated else None
+
+            # Save contact message to DB
+            new_message = ContactMessage(
+                name=name,
+                email=email,
+                subject=subject,
+                message=message,
+                user_id=user_id
+            )
+            db.session.add(new_message)
             db.session.commit()
-            flash('Post created!', category='success')
-            return redirect(url_for("views.blog"))
-    return render_template("create_post.html", user=current_user)
 
-@views.route("/blog")
-@login_required
-# blog route function
-# returns blog.html
-def blog():
-    posts = Post.query.order_by(Post.date.desc())
-    return render_template("blog.html", user=current_user, posts=posts)
+            flash('Your message has been sent successfully!', category='success')
+            return redirect(url_for('views.contact'))
 
-
-# Delete post route
-@views.route("/delete-post/<id>")
-@login_required
-def delete_post(id):
-    post = Post.query.filter_by(id=id).first()
-    if not post:
-        flash("Post does not exist", category="error")
-    elif current_user.id != post.author:
-        flash("You do not have permission to delete this post", category="error")
-    else:
-        db.session.delete(post)
-        db.session.commit()
-        flash('Post deleted!', category='success')
-    return redirect(url_for("views.blog"))
-
-
-# View user post route
-@views.route("/posts/<username>")
-@login_required
-def posts(username):
-    user = User.query.filter_by(username=username).first()
-    if not user:
-        flash("No user with that username exists", category="error")
-        return redirect(url_for("views.blog"))
-    posts = user.posts
-    return render_template("posts.html", user=current_user, posts=posts, username=username)
-
-
-
-# Delete post route
-@views.route("/create-comment/<post_id>", methods=["POST"])
-@login_required
-def create_comment(post_id):
-    text = request.form.get('text')
-    if not text:
-        flash("Comment cannot be empty", category="error")
-    else:
-        post = Post.query.filter_by(id=post_id)
-        if post:
-            comment = Comment(text=text, author=current_user.id, post_id=post_id)
-            db.session.add(comment)
-            db.session.commit()
-            flash('Comment added!', category='success')
-        else:
-            flash("Post does not exist", category="error")
-    return redirect(url_for("views.blog"))
+    return render_template("contact.html", user=current_user)

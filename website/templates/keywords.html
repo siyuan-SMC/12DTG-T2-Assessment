@@ -1,30 +1,37 @@
-{% extends "template.html" %} {% block title %} Game Keywords {% endblock %}
-{% block favicon  %} {% endblock %}
-{% block content %} 
-    <header class="masthead bg-img-keywords text-white text-center d-flex align-items-center justify-content-center top_section_banner">
-            <div class="text-center" style="transform: translateY(-5vh);">
-                <h1 class="masthead-heading text-uppercase m-0">
-                    Game Keywords
-                </h1>
-                <hr>
-                <p class="masthead-subheading font-weight-light mb-0">
-                    These keywords correlate to abilities that activate when conditions are met or special properties of a card.
-                </p>
-            </div>
-        </header>
+{# Extend master template for site layout #}
+{% extends "template.html" %} 
 
+{% block title %} Game Keywords {% endblock %}
+{% block favicon %} {% endblock %}
+
+{% block content %} 
+    <!-- Hero Masthead Section -->
+    <header class="masthead bg-img-keywords text-white text-center d-flex align-items-center justify-content-center top_section_banner">
+        <div class="text-center" style="transform: translateY(-5vh);">
+            <h1 class="masthead-heading text-uppercase m-0">
+                Game Keywords
+            </h1>
+            <hr>
+            <p class="masthead-subheading font-weight-light mb-0">
+                These keywords correlate to abilities that activate when conditions are met or special properties of a card.
+            </p>
+        </div>
+    </header>
+
+    <!-- Section Navigation Bar -->
     <div class="section_nav_section row justify-content-center text-center mb-5">
-    <div class="col-12">
-        <div class="btn-group flex-wrap gap-2" role="group" aria-label="Section Navigation">
-            <a href="#general-keywords" class="btn btn-outline-primary">General Keywords</a>
-            <a href="#class-keywords" class="btn btn-outline-primary">Class Specific Keywords</a>
-            <a href="#match-terminologies" class="btn btn-outline-primary">Match Terminologies</a>
-            <a href="#card-properties" class="btn btn-outline-primary">Card Properties</a>
-            <a href="#player-terminologies" class="btn btn-outline-primary">Player Terminologies</a>
+        <div class="col-12">
+            <div class="btn-group flex-wrap gap-2" role="group" aria-label="Section Navigation">
+                <a href="#general-keywords" class="btn btn-outline-primary">General Keywords</a>
+                <a href="#class-keywords" class="btn btn-outline-primary">Class Specific Keywords</a>
+                <a href="#match-terminologies" class="btn btn-outline-primary">Match Terminologies</a>
+                <a href="#card-properties" class="btn btn-outline-primary">Card Properties</a>
+                <a href="#player-terminologies" class="btn btn-outline-primary">Player Terminologies</a>
+            </div>
         </div>
     </div>
-</div>
 
+    <!-- General Keywords Grid -->
     <div id="general-keywords" class="general_keyword_section row justify-content-center">
         <h1 class="keyword_section_titles">General Keywords</h1>
         <div class="col-md-6 col-lg-5 mb-5">
@@ -138,6 +145,7 @@
         </div>
     </div>
 
+    <!-- Class-Specific Keywords Section -->
     <div id="class-keywords" class="class_keyword_section row justify-content-center">
         <h1 class="keyword_section_titles">Class Specific Keywords</h1>
         <div class="col-md-6 col-lg-5 mb-5">
@@ -171,6 +179,7 @@
         </div>
     </div>
 
+    <!-- Match Terminologies Section -->
     <div id="match-terminologies" class="match_term_section row justify-content-center">
         <h1 class="keyword_section_titles">Match Terminologies</h1>
         <div class="col-md-6 col-lg-5 mb-5">
@@ -214,6 +223,7 @@
         </div>
     </div>
 
+    <!-- Card Properties Section -->
     <div id="card-properties" class="card_properties_section row justify-content-center">
         <h1 class="keyword_section_titles">Card Properties</h1>
         <div class="col-md-6 col-lg-5 mb-5">
@@ -267,6 +277,7 @@
         </div>
     </div>
 
+    <!-- Player Terminologies & Community Slang -->
     <div id="player-terminologies" class="player_term_section row justify-content-center">
         <h1 class="keyword_section_titles">Player Terminologies</h1>
         <div class="col-md-6 col-lg-5 mb-5">
@@ -384,6 +395,4 @@
             <p>Using a follower to attack an opponent, such that both cards are destroyed; the value is dependent upon the attack power of the cards involved, i.e. damaged high attack follower taking out a low attack follower (low value); a low-attack follower taking out a damaged high-attack follower (high value); a follower taking out another follower of the same attack (even).</p>
         </div>
     </div>
-
-
 {% endblock %}

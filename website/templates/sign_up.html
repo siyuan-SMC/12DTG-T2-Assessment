@@ -4,13 +4,13 @@
 {% set no_footer = True %}
 {% block content %}
 
-<div class="signup-wrapper d-flex align-items-center justify-content-center position-relative min-vh-100 overflow-hidden bg-black">
+<div class="signup-wrapper d-flex align-items-center position-relative min-vh-100 overflow-hidden bg-black">
 
     <!-- Background atmospheric card art layer -->
     <div id="signupBackgroundCarousel"
-         class="carousel slide carousel-fade position-absolute top-0 start-0 w-100 h-100 z-n1"
+         class="carousel slide carousel-fade position-absolute top-0 start-0 w-100 h-100 z-0"
          data-bs-ride="carousel"
-         data-bs-interval="5000">
+         data-bs-interval="6000">
 
         <div class="carousel-inner w-100 h-100">
             <div class="carousel-item active w-100 h-100">
@@ -20,23 +20,54 @@
             </div>
 
             <div class="carousel-item w-100 h-100">
-                <img src="../static/assets/img/sets/Set_2_Name.webp"
+                <img src="../static/assets/img/sets/Legends_Rise.webp"
                      alt="Background 2"
                      class="w-100 h-100 object-fit-cover opacity-25">
             </div>
 
             <div class="carousel-item w-100 h-100">
-                <img src="../static/assets/img/sets/Set_3_Name.webp"
+                <img src="../static/assets/img/sets/Heirs_Omen.webp"
                      alt="Background 3"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
+
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Infinity_Evolved.webp"
+                     alt="Background 4"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
+
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Blossoming_Fate.webp"
+                     alt="Background 5"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
+
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Anathemas_Gambit.webp"
+                     alt="Background 6"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
+
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Skybound_Dragons.webp"
+                     alt="Background 7"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
+
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Apocalypse_Pact.webp"
+                     alt="Background 8"
                      class="w-100 h-100 object-fit-cover opacity-25">
             </div>
         </div>
     </div>
 
-    <!-- Form -->
-    <div class="container position-relative z-1">
-        <div class="row justify-content-center">
-            <div class="col-md-5 col-lg-4">
+    <!-- Form container aligned to the left -->
+    <div class="container-fluid position-relative z-1 px-3 px-sm-5">
+        <div class="row justify-content-start">
+            <!-- Increased column size for a wider terminal -->
+            <div class="col-12 col-md-8 col-lg-6 col-xl-5 col-xxl-4 ms-md-2 ms-lg-4">
 
                 <div class="signup-card-container text-white">
 
@@ -44,10 +75,6 @@
                         <h2 class="text-uppercase fw-bold tracking-wide">
                             Join The Beyond
                         </h2>
-
-                        <p class="text-white-55 small">
-                            Create your account to track your card sets and decks.
-                        </p>
 
                         <hr class="border-secondary opacity-50">
                     </div>
@@ -113,7 +140,7 @@
                         <div class="d-grid">
                             <button type="submit"
                                     class="btn btn-outline-light text-uppercase fw-bold py-2 shadow-sm signup-btn">
-                                Resonate / Sign Up
+                                Sign Up
                             </button>
                         </div>
 
@@ -128,74 +155,10 @@
                             </a>
                         </p>
                     </div>
-
                 </div>
-
             </div>
         </div>
     </div>
-
 </div>
-
-<style>
-
-    /* ============================
-       SIGNUP TERMINAL (GENERIC CARD)
-    ============================ */
-
-    .signup-card-container {
-        position: relative;
-        padding: 3.5rem 3rem;
-        background: rgba(15, 15, 20, 0.9);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 0.5rem;
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
-    }
-
-    /* ============================
-       INPUTS
-    ============================ */
-
-    .signup-card-container .form-control{
-        background: rgba(20, 20, 25, 0.95);
-        color: #fff;
-        border: 1px solid #444;
-    }
-
-    .signup-card-container .form-control:focus{
-        background: #1a1a24 !important;
-        border-color: #fff !important;
-        color: #fff;
-        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-    }
-
-    /* ============================
-       BUTTON
-    ============================ */
-
-    .signup-btn{
-        transition: .3s;
-    }
-
-    .signup-btn:hover{
-        background: #fff;
-        color: #000;
-        box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-    }
-
-    /* ============================
-       BACKGROUND CAROUSEL
-    ============================ */
-
-    #signupBackgroundCarousel .carousel-inner,
-    #signupBackgroundCarousel .carousel-item{
-        height: 100%;
-    }
-
-    #signupBackgroundCarousel img{
-        object-fit: cover;
-    }
-
-</style>
 
 {% endblock %}

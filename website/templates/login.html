@@ -1,23 +1,108 @@
-{% extends "template.html" %} {% block title %} Login {% endblock %}
-{% block favicon  %} <link rel="icon" type="image/x-icon" href="../static/assets/login.ico" /> {% endblock %}
-{% block content %} 
+{% extends "template.html" %} 
+{% block title %} Login {% endblock %}
+{% block favicon %} 
+    <link rel="icon" type="image/x-icon" href="../static/assets/login.ico" /> 
+{% endblock %}
+{% set no_footer = True %}
+{% block content %}
 
-<h1><form method="POST">Login</h1>
-    <div class="form-group">
-        <label for="email">Email Address</label>
-        <input type="text" id="email" name="email" class="form-control" placeholder="Enter Email Address"/> 
+<div class="login-wrapper d-flex align-items-center position-relative min-vh-100 overflow-hidden bg-black">
+    <!-- Background card art layer -->
+    <div id="loginBackgroundCarousel"
+         class="carousel slide carousel-fade position-absolute top-0 start-0 w-100 h-100 z-0"
+         data-bs-ride="carousel"
+         data-bs-interval="5000">
 
+        <div class="carousel-inner w-100 h-100">
+            <div class="carousel-item active w-100 h-100">
+                <img src="../static/assets/img/sets/Chronicles_Destiny.webp"
+                     alt="Background 1"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" class="form-control" placeholder="Enter Your Password"/> 
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Legends_Rise.webp"
+                     alt="Background 2"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
 
-
-
-        <br/>
-        <div align="center">
-            <button class="btn btn-primary" type="submit">Login</button>
+            <div class="carousel-item w-100 h-100">
+                <img src="../static/assets/img/sets/Heirs_Omen.webp"
+                     alt="Background 3"
+                     class="w-100 h-100 object-fit-cover opacity-25">
+            </div>
         </div>
     </div>
-</form>
+
+    <!-- Form container -->
+    <div class="container-fluid position-relative z-1 px-3 px-sm-5">
+        <div class="row justify-content-start">
+            <div class="col-12 col-md-8 col-lg-6 col-xl-5 col-xxl-4 ms-md-2 ms-lg-4">
+
+                <div class="login-card-container text-white">
+
+                    <div class="text-center mb-4">
+                        <h2 class="text-uppercase fw-bold tracking-wide">
+                            Login To Beyond
+                        </h2>
+
+                        <hr class="border-secondary opacity-50">
+                    </div>
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+                            <label for="email"
+                                   class="form-label small text-uppercase tracking-wider">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   class="form-control bg-dark text-white border-secondary"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Enter Email Address"
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password"
+                                   class="form-label small text-uppercase tracking-wider">
+                                Password
+                            </label>
+
+                            <input type="password"
+                                   class="form-control bg-dark text-white border-secondary"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Enter Your Password"
+                                   required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-outline-light text-uppercase fw-bold py-2 shadow-sm login-btn">
+                                Log In
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="small text-white-50 mb-0">
+                            Don't have an account?
+                            <a href="/signup"
+                               class="text-white text-decoration-underline">
+                                Sign Up
+                            </a>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 
 {% endblock %}

@@ -3,8 +3,6 @@ from flask_login import UserMixin
 from sqlalchemy.sql import func
 
 
-
-
 # database model for user
 class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
@@ -14,8 +12,7 @@ class User(db.Model, UserMixin):
     notes = db.relationship("Note")
     admin = db.Column(db.String(10))
     date = db.Column(db.DateTime(timezone=True), default=func.now())
-    posts = db.relationship("Post", backref="user", passive_deletes=True)
-    comments = db.relationship('Comment', backref='user', passive_deletes=True)
+    contact_messages = db.relationship("ContactMessage")
 
 
 class Note(db.Model):
@@ -24,19 +21,12 @@ class Note(db.Model):
     date = db.Column(db.DateTime(timezone=True), default=func.now())
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"))
 
-# database model for post
-class Post(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(150), nullable=False)
-    content = db.Column(db.Text, nullable=False)
-    date = db.Column(db.DateTime(timezone=True), default=func.now())
-    author = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="CASCADE"), nullable=False)
-    comments = db.relationship('Comment', backref='post', passive_deletes=True)
 
-class Comment(db.Model):
+class ContactMessage(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    text = db.Column(db.String(200), unique=False)
+    name = db.Column(db.String(150), nullable=False)
+    email = db.Column(db.String(150), nullable=False)
+    subject = db.Column(db.String(200), nullable=False)
+    message = db.Column(db.String(5000), nullable=False)
     date = db.Column(db.DateTime(timezone=True), default=func.now())
-    author = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="CASCADE"), nullable=False)
-    post_id = db.Column(db.Integer, db.ForeignKey("post.id", ondelete="CASCADE"), nullable=False)
-
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)

@@ -19,32 +19,28 @@
     </head>
     <body id="page-top">
         <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top" id="mainNav">
+        <nav class="navbar navbar-expand-lg text-uppercase fixed-top" id="mainNav">
             <div class="container-fluid">
-                <a class="navbar-brand" href="home">Shadowverse; Worlds Beyond</a>
+                <a class="navbar-brand py-0" href="home">
+                    <img src="../static/assets/img/Title_Image.webp" 
+                        alt="Shadowverse; Worlds Beyond" 
+                        class="navbar-logo">
+                </a>
                 <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                     Menu
                     <i class="fas fa-bars"></i>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="keywords">Keywords</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="sets">Sets</a></li>
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link fs-5 py-3 px-0 px-lg-3 rounded" href="keywords">Keywords</a></li>
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link fs-5 py-3 px-0 px-lg-3 rounded" href="sets">Sets</a></li>
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link fs-5 py-3 px-0 px-lg-3 rounded" href="contact">Contact</a></li>
                         {% if user.is_authenticated %}
-                        <a class="nav-link" href="/note">Notes</a>
-                        </li>
-                        <li class="nav-item">
-                        <a class="nav-link" href="/create-post">Post</a>
-                        </li>
-                        <li class="nav-item">
-                        <a class="nav-link" href="/blog">Blog </a>
-                        </li>
-                        <li class="nav-item">
-                        <a class="nav-link" href="/logout">Logout</a>
-                        </li>
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link fs-5 py-3 px-0 px-lg-3 rounded" href="note">Notes</a></li>
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link fs-5 py-3 px-0 px-lg-3 rounded" href="logout">Logout</a></li>
                         {% else %}
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="login">Login</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="sign-up">Signup</a></li>
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link fs-5 py-3 px-0 px-lg-3 rounded" href="login">Login</a></li>
+                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link fs-5 py-3 px-0 px-lg-3 rounded" href="signup">Signup</a></li>
                         {% endif %}
                     </ul>
                 </div>
@@ -52,24 +48,19 @@
         </nav>
 
         <!-- start of flash messages code-->
-          {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
+        <div class="flash-messages-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
             {% for category, message in messages %}
-            {% if category == 'error' %}
-            <div class="alert alert-danger alert-dismissable fade show" role="alert">
-              {{message}}
-              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-            {% else %}
-            <div class="alert alert-success alert-dismissable fade show" role="alert">
-              {{message}}
-              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-            {% endif %}
-            {% endfor %}
-          {% endif %}
-          {% endwith %}
-        <!-- end of flash messages code-->
+            <div class="alert alert-{% if category == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show shadow" role="alert">
+                {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</div>
+<!-- end of flash messages code-->
         
         <!--Start of Main Content-->
         <div class="container-fluid p-0"> {% block content %} {% endblock %} </div>
@@ -91,7 +82,7 @@
                             <div class="col-lg-6">
                                 <h4 class="text-uppercase">Alternative Wiki</h4>
                                 <a class="btn btn-xl" href="https://play.google.com/store/apps/details?id=jp.co.cygames.ShadowverseWorldsBeyond&hl=en">
-                                    <img src="static/assets/img/wiki/shadowverse_wiki.webp" style="height: 5em; width: 20em;" class="">
+                                    <img src="static/assets/img/wiki/shadowverse_wiki.webp" alt="Shadowverse Wiki Logo" style="height: 5em; width: 20em;" class="">
                                 </a>
                             </div>
                         </div>

@@ -8,16 +8,18 @@ auth = Blueprint('auth', __name__)
 
 
 # signup route
-@auth.route("/sign-up", methods=['GET', 'POST'])
+@auth.route("/signup", methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
-        email = request.form.get('email')
-        username = request.form.get('username')
-        password1 = request.form.get('password1')
-        password2 = request.form.get('password2')
+        # Match input name attributes from your HTML form ('password' and 'confirm_password')
+        email = request.form.get('email', '')
+        username = request.form.get('username', '')
+        password1 = request.form.get('password', '')
+        password2 = request.form.get('confirm_password', '')
 
-        #made a variable call user and we query the database to find if there is already a user with the email entered
+        # Query database to check for existing email
         user = User.query.filter_by(email=email).first()
+        
         if user:
             flash('Email already exists', category='error')
         elif len(email) < 4:
@@ -29,14 +31,18 @@ def signup():
         elif len(password1) < 8:
             flash('Password must have at least 8 characters', category='error')
         else:
-            new_user = User(email=email, username=username, password=generate_password_hash(password1, method='scrypt:32768:8:1'))
+            new_user = User(
+                email=email, 
+                username=username, 
+                password=generate_password_hash(password1, method='scrypt:32768:8:1')
+            )
             db.session.add(new_user)
             db.session.commit()
             login_user(new_user, remember=True)
             flash('Account created!', category='success')
             return redirect(url_for("views.home"))
-    return render_template("sign_up.html", user = current_user)
 
+    return render_template("sign_up.html", user=current_user)
 
 # login route
 @auth.route("/login", methods=['GET', 'POST'])
